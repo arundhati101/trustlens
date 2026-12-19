@@ -8,3 +8,5 @@ artifacts/
 node_modules/
 dist/
 *.tsbuildinfo
+
+data/documents/*.pdf

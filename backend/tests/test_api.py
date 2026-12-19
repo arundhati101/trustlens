@@ -4,10 +4,11 @@ from backend.app.main import Settings, create_app
 
 
 def test_offline_round_trip(tmp_path):
-    settings = Settings(db=tmp_path / "nested" / "test.sqlite")
+    settings = Settings(db=tmp_path / "nested" / "test.sqlite", embedder="real")
     saved = []
     with TestClient(create_app(settings)) as client:
-        assert client.get("/api/health").json() == {"status": "ok", "mode": "fixture"}
+        assert client.get("/api/health").json() == {
+            "status": "ok", "mode": "real", "index_ready": False, "vectors": 0}
         assert client.get("/api/models").json()[0]["mode"] == "fixture"
         assert client.get("/api/datasets").json() == []
         assert client.get("/api/fixtures").json() == []

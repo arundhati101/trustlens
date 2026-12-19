@@ -1,0 +1,12 @@
+{
+  "version": "phase3-v3",
+  "frozen_on_split": "dev",
+  "top_k": 3,
+  "files": {
+    "evaluation.py": "1ff97c9319306928f239a87f884b4d1b0750a0d0cac7ce715ee3a4e9c85b42a5",
+    "verifiers.py": "0219fb2989c13b5b3f61aef2b2c3618b306a85ae82c542980861e594f18eaa24",
+    "embedding.py": "63f19a95c5f48ec381e21df3f79ddb08c774dc0fb079cfda969a1b9a5a420868",
+    "knowledge.py": "1044eaac51c23aa12b0c0831f9d7be6ac471c99d3aa68bef39cebb11aadbef34",
+    "metrics.py": "9c727525c50c0607a7b52832229be175be542d2c96f78ace762edcc29a87c16f"
+  }
+}
