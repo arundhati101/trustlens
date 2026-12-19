@@ -132,6 +132,7 @@ def test_launch_compare_and_validation(pilot):
     assert v["per_language"]==dict(en=2,hi=1,bn=1)
     assert len(v["disagreements"])==2 and all(v[k]["value"]==.5 for k in ("precision","recall","f1"))
     export=client.get("/api/exports/qa?format=json")
+    assert export.json()["validation"] == v
     assert export.headers["human_annotations_count"]=="4" and export.json()["is_mock"] is False
     assert [r["raw_text"] for r in export.json()["responses"]]==answers
     csvfile=client.get("/api/exports/qa?format=csv")

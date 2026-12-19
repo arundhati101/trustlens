@@ -115,10 +115,13 @@ def phase4(rem: Remediations) -> APIRouter:
         ids = {r["response_id"] for r in rows}
         return [a for a in ev.annotations() if a["response_id"] in ids]
 
+    def summary_from_rows(eid: str, rows: list[dict], annotations: list[dict]) -> Validation:
+        return Validation(eval_run_id=eid,**validation(rows,annotations))
+
     @api.get("/validation/summary")
     def summary(eval_run_id: str) -> Validation:
         rows = ev.detail(eval_run_id)["responses"]
-        return Validation(eval_run_id=eval_run_id,**validation(rows,labels(rows)))
+        return summary_from_rows(eval_run_id,rows,labels(rows))
 
     @api.get("/evaluations/{eval_run_id}/cases")
     def cases(eval_run_id: str) -> dict:
@@ -151,7 +154,8 @@ def phase4(rem: Remediations) -> APIRouter:
             return StreamingResponse(csv_rows(meta,rows),media_type="text/csv",headers=headers)
         def payload() -> Iterator[str]:
             # Batch JSON by response, avoiding a thread-pool dispatch per token.
-            metadata = dict(data, metrics=metrics(rows,annotations), validation=validation(rows,annotations))
+            metadata = dict(data, metrics=metrics(rows,annotations),
+                            validation=summary_from_rows(eval_run_id,rows,annotations).model_dump())
             yield json.dumps(metadata,ensure_ascii=False,allow_nan=False)[:-1] + ',"responses":['
             for i, row in enumerate(rows):
                 yield ("," if i else "") + json.dumps(row,ensure_ascii=False,allow_nan=False)

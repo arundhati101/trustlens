@@ -1,5 +1,7 @@
 # Phase 4 research workspace
 
+Use the [frozen v3 verifier and dev replay](verifier-v3.md) for current comparisons. Select `v3-baseline-pre04` and `v3-rem-pre04`. The historical Phase 4 QA record describes v2.
+
 From the repository root use two PowerShell terminals. Install the prerequisites in README first. Only one API process should own the local experiment database. Shutdown waits for in-flight model calls. Never start another API or pilot process against an active run.
 
 ```powershell
@@ -18,7 +20,7 @@ Open [TrustLens](http://127.0.0.1:5173). The [API](http://127.0.0.1:8000/docs) i
 
 ## Reproduce a development comparison
 
-1. In Run evaluation choose Ollama, dev, pre, all three languages and variants, limit 9. Start generation. When complete, use Evaluate with deterministic verification. For the captured baseline reuse `phase3-v2-deterministic` instead. Resume skips previously successful responses.
+1. In Run evaluation choose Ollama, dev, pre, all three languages and variants, limit 9. Start generation. When complete, use Evaluate with deterministic verification. For the captured baseline reuse `v3-baseline-pre04` instead. Resume skips previously successful responses.
 2. In Remediation & validation inspect `rem-dev-v1`. Create a new ID only for a new condition. On dev the relevant page ranked as low as fifth, so v1 uses five scheme-scoped chunks. The configuration hash covers the ID, dev origin, template, language directives, system instruction hash, FAISS checksum and retrieval settings, excluding the timestamp. The experiment stores exact generated inputs separately from original questions. Only validated retrieved text and the user question go to the generator. Benchmark answers remain outside generation.
 3. Choose the same provider, split and filters. Generate & evaluate queues inference, then runs Phase 3 on the original prompt and the new answer. Run activity polls the queue. If generation fails, resume it. If only evaluation fails, inspect the job and evaluate the completed experiment again. Retain failed rows for audit. A frozen ID cannot be overwritten.
 4. Compare the matching evaluation IDs. The API rejects unpaired sets, differing target digests, verifier settings, source snapshots and mock flags. Check transitions even when metric denominators change. PASS and FAIL alone contribute to success. Inspect indeterminate and error rows separately. The dashboard reports exploratory automated rates. The JSON export includes calibration, metrics and raw cases. CSV contains one record per response with nested evidence serialized as JSON. Text that could start a spreadsheet formula receives a leading apostrophe in CSV.
