@@ -1,0 +1,1 @@
+Read docs/implementation-context.md before changes. Implement one tested milestone at a time. Preserve base-question splits, official evidence, independent validation and held-out remediation. Keep keys server-side and fixtures separate from live evaluations. Never fabricate sources, results or reviews.
